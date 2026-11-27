@@ -7902,58 +7902,6 @@
           }
         }
       </style>
-      <script>
-        (function () {
-          var form = document.getElementById("quickBookingForm");
-          if (!form) return;
-          form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var pickup = form.elements.pickup;
-            var dropoff = form.elements.dropoff;
-            var time = form.elements.pickup_time;
-            var ok = true;
-            [pickup, dropoff].forEach(function (el) {
-              var bad = !el.value.trim();
-              el.classList.toggle("is-invalid", bad);
-              if (bad && ok) el.focus();
-              if (bad) ok = false;
-            });
-            if (!ok) return;
-            var t = time.value ? time.value.replace("T", " ") : "Ngay bây giờ";
-            var data = new FormData();
-            data.append("name", "Đặt xe nhanh");
-            data.append("phone", "");
-            data.append("email", "");
-            data.append("address", pickup.value.trim());
-            data.append(
-              "content",
-              "Điểm đón: " + pickup.value.trim() + "\nĐiểm đến: " + dropoff.value.trim() + "\nThời gian: " + t
-            );
-            data.append("other", "[]");
-            $.ajax({
-              url: "/send-form-contact",
-              type: "POST",
-              data: data,
-              processData: false,
-              contentType: false,
-              beforeSend: function () { loadingBox("open"); },
-              success: function (res) {
-                loadingBox("close");
-                if (res.status == 1) {
-                  alertShow(res.message);
-                  form.reset();
-                } else {
-                  alertShow(res.message, "error");
-                }
-              },
-              error: function (xhr) { loadingBox("close"); showErrorAjax(xhr); }
-            });
-          });
-          form.addEventListener("input", function (e) {
-            if (e.target.classList) e.target.classList.remove("is-invalid");
-          });
-        })();
-      </script>
       <section
         id=""
         class="content-component__item w-100 flex"
@@ -10316,6 +10264,7 @@
     <script src="/assets/plugins/aos/aos.min.js" defer></script>
     <script src="/assets/build/js/function.min.js?v=1.86" defer></script>
     <script src="/assets/build/js/general.min.js?v=1.86" defer></script>
+    <script src="/assets/js/forms.js?v=1" defer></script>
     <script src="/assets/build/js/content.min.js?v=1.86" defer></script>
     <script type="text/javascript" defer>
       document.addEventListener("DOMContentLoaded", function (event) {
